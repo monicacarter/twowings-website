@@ -84,13 +84,17 @@ export default function FlightVideo({ scrollRef }) {
     }
   }, [scrollRef])
 
+  // Public assets must be base-aware so they resolve under the GitHub Pages
+  // subpath as well as at the dev-server root.
+  const base = import.meta.env.BASE_URL
+
   return (
     <div className="flight" aria-hidden="true">
       <video
         ref={videoRef}
         className="flight__video"
-        src="/video/flight-scrub.mp4"
-        poster="/video/flight-poster.jpg"
+        src={`${base}video/flight-scrub.mp4`}
+        poster={`${base}video/flight-poster.jpg`}
         muted
         playsInline
         preload="auto"
