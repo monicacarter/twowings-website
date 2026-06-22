@@ -1,0 +1,346 @@
+/* ============================================================
+   TwoWings — Section & component styling
+   ============================================================ */
+
+.page {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* ----------------------------------------------------------------
+   Navigation
+   ---------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  transition: background var(--dur) var(--ease-out),
+    backdrop-filter var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.nav--scrolled {
+  background: rgba(7, 11, 22, 0.6);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 76px;
+}
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 600;
+}
+.nav__mark {
+  color: var(--accent);
+  display: inline-flex;
+}
+.nav__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+.nav__name-accent {
+  color: var(--accent);
+}
+.nav__links {
+  display: flex;
+  gap: var(--space-4);
+  margin-left: auto;
+  margin-right: var(--space-4);
+}
+.nav__link {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.nav__link:hover {
+  color: var(--text);
+}
+.nav__cta {
+  padding: 0.65em 1.4em;
+}
+
+@media (max-width: 720px) {
+  .nav__links {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Hero
+   ---------------------------------------------------------------- */
+.hero {
+  min-height: 100svh;
+}
+.hero__inner {
+  padding-top: 76px;
+}
+.hero__title {
+  font-size: var(--fs-h1);
+  margin-bottom: var(--space-4);
+  text-shadow: 0 2px 40px rgba(7, 11, 22, 0.6);
+}
+.hero__lead {
+  max-width: 46ch;
+  margin-bottom: var(--space-4);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hero__scroll-cue {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2.2s var(--ease-in-out) infinite;
+  transform-origin: top;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ----------------------------------------------------------------
+   Concept ("The Two Wings")
+   ---------------------------------------------------------------- */
+.concept {
+  text-align: center;
+}
+.concept__inner {
+  margin-inline: auto;
+}
+.concept__line {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+}
+.concept__body {
+  max-width: 54ch;
+  margin-inline: auto;
+  color: var(--text-dim);
+}
+.concept__body + .concept__body {
+  margin-top: var(--space-3);
+}
+
+/* ----------------------------------------------------------------
+   Mission
+   ---------------------------------------------------------------- */
+.mission__head {
+  max-width: var(--maxw-narrow);
+  margin-bottom: var(--space-5);
+}
+.mission__title {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-3);
+}
+.mission__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+.pillar {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 14, 26, 0.4);
+  backdrop-filter: blur(6px);
+  transition: border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.pillar:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+}
+.pillar__num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.pillar__title {
+  font-size: var(--fs-h3);
+  margin: var(--space-2) 0 var(--space-2);
+}
+.pillar__body {
+  color: var(--text-dim);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 860px) {
+  .mission__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Impact (stats)
+   ---------------------------------------------------------------- */
+.impact__head {
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+.impact__title {
+  font-size: var(--fs-h2);
+}
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  text-align: center;
+}
+.stat {
+  padding: var(--space-3) var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.stat__value {
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  color: var(--accent);
+  line-height: 1;
+}
+.stat__label {
+  margin-top: var(--space-2);
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+@media (max-width: 860px) {
+  .impact__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-3);
+  }
+}
+
+/* ----------------------------------------------------------------
+   Donate
+   ---------------------------------------------------------------- */
+.donate {
+  text-align: center;
+}
+.donate__inner {
+  margin-inline: auto;
+}
+.donate__title {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-3);
+}
+.donate__lead {
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+}
+.donate__amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  text-align: left;
+}
+.amount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 14, 26, 0.45);
+  text-align: left;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.amount:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.amount__value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--accent);
+}
+.amount__note {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+.donate__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.donate__primary {
+  font-size: 1.05rem;
+  padding: 1.1em 2.4em;
+}
+.donate__fineprint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  max-width: 42ch;
+}
+@media (max-width: 620px) {
+  .donate__amounts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Footer
+   ---------------------------------------------------------------- */
+.footer {
+  position: relative;
+  z-index: var(--z-content);
+  background: var(--c-night);
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-5);
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.footer__name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.footer__tag {
+  margin-top: 0.4em;
+  color: var(--text-faint);
+  max-width: 28ch;
+}
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--text-dim);
+}
+.footer__links a:hover {
+  color: var(--accent);
+}
+.footer__legal {
+  width: 100%;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
